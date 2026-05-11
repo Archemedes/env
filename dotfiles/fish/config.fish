@@ -65,5 +65,6 @@ function gitbf
   git checkout (echo $branch | sed "s:.* remotes/origin/::" | sed "s:.* ::")
 end
 
+fzf --fish | source
 starship init fish | source
 zoxide init fish | source
