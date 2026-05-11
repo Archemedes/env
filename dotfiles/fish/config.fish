@@ -12,7 +12,6 @@ abbr -a pip. pip install -e .
 abbr -a gco git checkout
 abbr -a glog git log --no-decorate --oneline
 abbr -a gp git pull
-abbr -a yt ytfzf -md
 abbr -a venv source .venv/bin/activate.fish
 abbr -a pr poetry run
 abbr -a ji jira
