@@ -45,8 +45,8 @@ function ai --description "Send a prompt to Claude via the claudechatd daemon"
     # assemble prompt: args + piped stdin + optional kitty terminal context
     set -l prompt (string join " " $argv)
     if not isatty stdin
-        set -l piped (cat | string collect)
-        test -n "$piped"; and set prompt (printf '%s\n\nContext from piped input:\n\n%s' "$prompt" "$piped")
+        set piped_input; while read -l line; set -a piped_input $line; end
+        set prompt (string join -- \n "$prompt\n" "Here is some context from piped input:\n\n" "$piped_input")
     end
     set -q _flag_allhistory; and set _flag_history all
     if set -q _flag_history
