@@ -80,9 +80,17 @@ function ai --description "Send a prompt to Claude via the claudechatd daemon"
 
     set -q _flag_debug; and printf 'ai: [model=%s] sending:\n%s\n---\n' "$_flag_model" "$msg" >&2
 
+    # resolve short aliases to full IDs so /model matches managed settings pins
+    set -l model_id $_flag_model
+    switch $_flag_model
+        case haiku; set model_id claude-haiku-4-5-20251001
+        case sonnet; set model_id claude-sonnet-4-6
+        case opus;  set model_id claude-opus-4-8
+    end
+
     # stateless turn: wipe context, set model, then send
     _ai_send "$sock" "/clear" 30 >/dev/null 2>&1
-    _ai_send "$sock" "/model $_flag_model" 30 >/dev/null 2>&1
+    _ai_send "$sock" "/model $model_id" 30 >/dev/null 2>&1
     set -l response (_ai_send "$sock" "$msg" $timeout)
     or return 1
     if test -z "$response"
