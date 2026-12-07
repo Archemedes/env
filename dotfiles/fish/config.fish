@@ -42,6 +42,7 @@ end
 aka nv nvim
 aka g git
 aka k kubectl
+aka d docker
 aka py python
 
 set -gx EDITOR nvim
